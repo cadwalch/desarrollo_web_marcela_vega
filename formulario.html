@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Form </title>
+    <link rel="stylesheet" type="text/css" href="./static/css/form.css">
+</head>
+<body>
+    <div class="main-container">
+        <div id="val-box" hidden>
+            <h2 id="val-msg"></h2>
+            <ul id="val-list"></ul>
+        </div>
+        <h1 class="title">Formulario de adopción de mascotas</h1>
+        <form name="myForm" method="post" enctype="multipart/form-data">
+            <fieldset class="form-section">
+                <legend>Lugar de entrega</legend>
+                <label for="select-region">Región</label>
+                <select name="select-region" id="select-region" required>
+                    <option value="">Seleccione una región</option>
+                </select><br>
+
+                <label for="select-comuna">Comuna</label>
+                <select name="select-comuna" id="select-comuna" required>
+                    <option value="">Seleccione una comuna</option>
+                </select><br>
+                
+                <label for="sector" id="sector-label">Sector</label>
+                <input type="text" name="sector" id="sector" maxlength="100" required><br>
+
+                
+            </fieldset>    
+            <fieldset class="form-section">
+                <legend>Contacto</legend>    
+                <label for="nombre">Nombre</label>
+                <input type="text" name="nombre" id="nombre" minlength="3" maxlength="200" required> <br>
+
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" maxlength="100" required><br>
+
+                <label for="phone">Phone</label>
+                <input type="tel" name="phone" id="phone" minlength="13" maxlength="13" required><br>
+
+                <label for="select-social">Contactar por</label>
+                <select name="select-social" id="select-social">
+                    <option value="">Seleccione un medio de contacto</option>
+                </select><br>
+
+                <label for="socialmedia" style="display: none;">Id/URL de contacto</label>
+                <textarea name="comments" id="socialmedia" minlength="4" maxlength="50" style="display: none;"></textarea><br>
+
+            </fieldset>    
+            <fieldset class="form-section">
+                <legend>Descripción de la mascota</legend>    
+                <label for="tipo-animal">Tipo de animal</label>
+                <select id="tipo-animal" name="tipo" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="gato">Gato</option>
+                    <option value="perro">Perro</option>
+                </select>
+
+                <label for="cantidad">Cantidad</label>
+                <input type="number" id="cantidad" name="cantidad" min="1" required>
+
+                <label for="edad">Edad</label>
+                <input type="number" id="edad" name="edad" min="1" required>
+                
+                <label for="udm">Unidad de medida</label>
+                <select id="udm" name="udm" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="meses">Meses</option>
+                    <option value="años">Años</option>
+                </select>
+
+                <label for="Fecha">Fecha de entrega</label>
+                <input type="datetime-local" id="Fecha" name="Fecha"  required>
+
+                <label for="Descripcion">Descripción</label>
+                <textarea id="Descripcion" name="Descripcion" rows="10" cols="50" ></textarea>
+
+                <label for="foto-0">Fotos</label>
+                <div class="photos">
+                <input type="file" id="foto-0" name="foto[]" accept="image/*" required>
+                <input type="file" id="foto-1" name="foto[]" accept="image/*" hidden>
+                <input type="file" id="foto-2" name="foto[]" accept="image/*" hidden>
+                <input type="file" id="foto-3" name="foto[]" accept="image/*" hidden>
+                <input type="file" id="foto-4" name="foto[]" accept="image/*" hidden>
+
+                <button type="button" id="add-photo">Agregar otra foto</button>
+                </div>
+             </fieldset>   
+                
+                <button id="submit-btn" type="button">Agregar este aviso de adopción</button>
+        </form>
+    </div>
+    <script src="./js/region_comuna.js"></script>
+    <script src="./js/select.js"></script>
+    <script src="./js/validation.js"></script>
+</body>
+</html>

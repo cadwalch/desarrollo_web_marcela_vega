@@ -1,0 +1,86 @@
+:root{
+  --bg: #000000;
+  --text: #ffffff;      
+  --primary: #eb25d1;
+  --primary-700: #d81dc8;
+}
+
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background: var(--bg);
+  color: var(--text); 
+  line-height: 1.5;
+}
+
+
+.btn{
+  display:inline-block;
+  padding:.75rem 1rem;
+  margin:.25rem;
+  border-radius:.75rem;
+  background: var(--primary);
+  color:#fff;              
+  font-weight:600;
+  box-shadow:0 2px 6px rgba(235, 37, 209, .2);
+  transition: transform .08s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.btn:hover{
+  background: var(--primary-700);
+  transform: translateY(-1px);
+  box-shadow:0 6px 16px rgba(235, 37, 209, .25);
+}
+
+.botones{
+  display:flex;  
+  justify-content:center;
+  align-items: center;
+  gap:.5rem;
+  margin-bottom:1.5rem;
+}
+
+h1, h2{
+  text-align:center;
+  margin:1.5rem 0;
+  font-size:2.5rem;
+  color: var(--text);
+}
+
+p{
+  text-align:center;
+  margin:1.5rem 0;
+  font-size:1.5rem;
+  color: var(--text);
+}
+.gallery{
+  --w: 320px; --h: 240px; --gap: 12px;
+  display:flex; flex-wrap:wrap; gap: var(--gap); justify-content:center; align-items:flex-start;
+  margin:12px 8px;
+}
+.gallery .thumb, .gallery img{
+  width: var(--w);
+  height: var(--h);
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.lightbox{
+  position:fixed; inset:0; display:none;
+  align-items:center; justify-content:center; padding:2rem;
+  background: rgba(0,0,0,.75); z-index:9999;
+}
+.lightbox:target{ display:flex; }
+
+.lightbox img{
+  width: min(800px, 90vw);
+  height: min(600px, 90vh);
+  object-fit: cover;
+  border-radius:12px;
+  display:block;
+}
+.lightbox .close{
+  position:absolute; top:12px; right:12px;
+  text-decoration:none; background: rgba(0,0,0,.65);
+  color:#fff; border-radius:10px; padding:6px 12px; font-size:20px; line-height:1; cursor:pointer;
+}
