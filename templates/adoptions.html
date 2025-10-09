@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+	<title>Adopciones</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<main>
+<section id="adoptions">
+  <h2>Lista de Avisos de Adopciones</h2>
+
+  <div class="table-wrap"> 
+    <table class="adoptions">
+        <thead>
+        <tr>
+            <th>Fecha publicación</th>
+            <th>Fecha de Entrega</th>
+            <th>Comuna</th>
+            <th>Sector</th>
+            <th>Cantidad,<br>Tipo<br>y Edad</th>
+            <th>Nombre del Contacto</th>
+            <th>Fotos</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for a in avisos %}
+        <tr class="click-row" data-href="{{ url_for('aviso_detalle', aviso_id=a.id) }}">
+            <td>
+              <time datetime="{{ a.fecha.isoformat() }}">
+                {{ a.fecha.strftime('%Y-%m-%d') }}<br>{{ a.fecha.strftime('%H:%M') }}
+              </time>
+            </td>
+            <td>
+              <time datetime="{{ a.fecha_entrega.isoformat() }}">
+                {{ a.fecha_entrega.strftime('%Y-%m-%d') }}<br>{{ a.fecha_entrega.strftime('%H:%M') }}
+              </time>
+            </td>
+            <td>{{ a.comuna }}</td>
+            <td>{{ a.sector }}</td>
+            <td>{{ a.cantidad_tipo }}<br>{{ a.edad_fmt }}</td>
+            <td>{{ a.nombre_contacto }}</td>
+            <td>
+              {% if a.img_url %}
+                <img src="{{ a.img_url }}" alt="Foto del aviso">
+              {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:center; margin: 1rem 0;">
+    {% if has_prev %}
+      <a class="btn" href="{{ url_for('adoptions', page=page-1) }}">&laquo; Anterior</a>
+    {% endif %}
+    <span style="margin: 0 .5rem;">Página {{ page }} de {{ total_pages }}</span>
+    {% if has_next %}
+      <a class="btn" href="{{ url_for('adoptions', page=page+1) }}">Siguiente &raquo;</a>
+    {% endif %}
+  </div>
+
+</section>
+</main>
+<script>
+  document.addEventListener('click', (e) => {
+    const tr = e.target.closest('tr.click-row');
+    if (tr) window.location.href = tr.dataset.href;
+  });
+</script>
+
+</body>
+</html>

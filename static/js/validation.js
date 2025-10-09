@@ -154,44 +154,13 @@ const validateForm = () => {
     validationBox.style.backgroundColor = "#ffdddd";
     validationBox.style.borderLeftColor = "#b12760ff";
     validationBox.hidden = false;
-  } else {
-    myForm.style.display = "none";
-    validationMessageElem.innerText = "Formulario válido. ¿Deseas enviarlo o volver?";
-    validationListElem.innerHTML = ""; 
-    validationBox.style.backgroundColor = "#ddffdd";
-    validationBox.style.borderLeftColor = "#ff00eaff";
-    let submitButton = document.createElement("button"); 
-    submitButton.innerText = "Enviar";
-    submitButton.style.marginRight = "10px";
-
-    let backButton = document.createElement("button");
-    backButton.innerText = "Volver";
-
   
-    submitButton.addEventListener("click", () => {
-      validationMessageElem.innerText = "Hemos recibido la información de adopción, ¡muchas gracias y suerte!";
-      
-      validationListElem.innerHTML = "";
-
-      let homeButton = document.createElement("button");
-      homeButton.innerText = "Volver al inicio";
-      homeButton.addEventListener("click", () => {
-        window.location.href = 'index.html'; 
-      });
-
-      validationListElem.appendChild(homeButton);
-    });
-
-    backButton.addEventListener("click", () => {
-      myForm.style.display = "block";
-      validationBox.hidden = true;
-    });
-
-    validationListElem.appendChild(submitButton); 
-    validationListElem.appendChild(backButton);
-
-    validationBox.hidden = false;
+} else {
+  if (confirm("Formulario válido!!! ¿Deseas enviarlo?")) {
+    document.forms["myForm"].submit();
   }
+}
+
 };
 
 

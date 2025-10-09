@@ -140,8 +140,8 @@ h1 {
   text-align: center;
   padding: 1rem;
 }
+.adoptions tbody tr.click-row { cursor: pointer; }
+.adoptions tbody tr.click-row:hover { background-color: #531840; }
 
-.adoptions tbody tr[onclick] { cursor: pointer; }
-.adoptions tbody tr[onclick]:hover { background-color: #531840; }
 
 

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Detalle del aviso</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+</head>
+<body>
+<div id="top"></div>
+<h1>Galería de Fotos</h1>
+
+<div class="gallery">
+  {% for f in a.fotos %}
+   <a href="#foto-{{ a.id }}-{{ loop.index0 }}">
+      <img src="{{ f }}" alt="Foto {{ loop.index }}" class="thumb" loading="lazy">
+    </a>
+  {% endfor %}
+  {% if not a.fotos %}
+    <p>No hay fotos para este aviso.</p>
+  {% endif %}
+</div>
+{% for f in a.fotos %}
+  <div id="foto-{{ a.id }}-{{ loop.index0 }}" class="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada {{ loop.index }}">
+    <a class="close" href="#top" aria-label="Cerrar">✕</a>
+    <img src="{{ f }}" alt="Foto ampliada {{ loop.index }}">
+  </div>
+{% endfor %}
+
+<h2>Información del Aviso</h2>
+<p><strong>Fecha publicación:</strong> {{ a.fecha.strftime('%Y-%m-%d %H:%M') }}</p>
+<p><strong>Fecha de Entrega:</strong> {{ a.fecha_entrega.strftime('%Y-%m-%d %H:%M') }}</p>
+<p><strong>Comuna:</strong> {{ a.comuna }}</p>
+<p><strong>Sector:</strong> {{ a.sector }}</p>
+<p><strong>Cantidad, Tipo y Edad:</strong> {{ a.cantidad_tipo }}, {{ a.edad_fmt }}</p>
+<p><strong>Nombre del Contacto:</strong> {{ a.nombre_contacto }}</p>
+<p><strong>Email:</strong> {{ a.email }}</p>
+{% if a.celular %}<p><strong>Celular:</strong> {{ a.celular }}</p>{% endif %}
+{% if a.descripcion %}<p><strong>Descripción:</strong> {{ a.descripcion }}</p>{% endif %}
+
+<div class="botones" style="margin: 1rem 0;">
+  <a class="btn" href="{{ url_for('index') }}">Volver al Inicio</a>
+  <a class="btn" href="{{ url_for('adoptions') }}">Volver al listado de Avisos</a>
+</div>
+
+</body>
+</html>

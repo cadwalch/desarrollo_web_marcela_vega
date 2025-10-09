@@ -10,7 +10,7 @@ const SOCIAL_MEDIA = [
 const poblarSocial = () => {
   const select = document.getElementById("select-social");
   if (!select) return;
-  select.querySelectorAll('option:not([value=""])').forEach(o => o.remove());
+  while (select.options.length > 1) select.remove(1);
   SOCIAL_MEDIA.forEach(({ value, label }) => {
     const opt = document.createElement("option");
     opt.value = value;
@@ -19,32 +19,20 @@ const poblarSocial = () => {
   });
 };
 
-const poblarRegiones = () => {
-  const select = document.getElementById('select-region');
-  if (!select) return;
-  select.querySelectorAll('option:not([value=""])').forEach(o => o.remove());
-
-  for (const r of region_comuna.regiones) {
-    const option = document.createElement('option');
-    option.value = String(r.numero);
-    option.textContent = r.nombre;
-    select.appendChild(option);
-  }
-};
+const poblarRegiones = () => {}; 
 
 const updateComunas = () => {
   const regionSelect = document.getElementById('select-region');
   const comunaSelect = document.getElementById('select-comuna');
-  if (!regionSelect || !comunaSelect ) return;
+  if (!regionSelect || !comunaSelect) return;
 
-  comunaSelect.innerHTML = '<option value="">Seleccione una comuna</option>';
-  const selectedNumero = regionSelect.value;
-  if (!selectedNumero) return;
+  const rid = regionSelect.value;
 
-  const region = region_comuna.regiones.find(r => String(r.numero) === selectedNumero);
-  if (!region) return;
+  while (comunaSelect.options.length > 1) comunaSelect.remove(1);
+  if (!rid) return;
 
-  region.comunas.forEach(c => {
+  const lista = (window.COMUNAS_BY_REGION && window.COMUNAS_BY_REGION[rid]) || [];
+  lista.forEach(c => {
     const option = document.createElement('option');
     option.value = String(c.id);
     option.textContent = c.nombre;
@@ -66,7 +54,6 @@ document.getElementById('add-photo').addEventListener('click', () => {
   }
 });
 
-
 function changeArguments() {
   const socialSelect   = document.getElementById("select-social");
   const socialLabel    = document.querySelector("label[for='socialmedia']");
@@ -76,6 +63,7 @@ function changeArguments() {
   const show = socialSelect.value !== "";
   socialLabel.style.display = show ? "block" : "none";
   socialTextarea.style.display = show ? "block" : "none";
+  socialTextarea.required = show;
 }
 
 function initFechaEntrega() {

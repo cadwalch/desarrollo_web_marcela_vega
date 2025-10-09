@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <title>{% block title %}Inicio{% endblock %}</title>
+        {% block css %}
+            <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+
+        {% endblock %}
+    </head>
+    <body>
+    {% block content %}
+    <main>
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}
+        <div style="background:#ddffdd;color:#111;border-left:4px solid #ff00ea;padding:.75rem;margin:1rem auto;max-width:60ch;border-radius:.5rem;">
+          {{ msgs[0] }}
+        </div>
+      {% endif %}
+    {% endwith %}
+  
+    <div class="container">
+    <h1>Adopta con nosotros!</h1>
+    <p class="lead">
+    Bienvenido, en esta página puedes gestionar la adopción de mascotas de una manera simple y amigable.
+    <div>
+    <a class="btn" href="{{ url_for('formulario') }}">Agregar aviso de adopción</a>
+    <a class="btn" href="{{ url_for('adoptions') }}">Ver listado de adopciones</a>
+    <a class="btn" href="{{ url_for('stats') }}">Estadísticas</a>
+    </div>
+
+    <table class="adoptions">
+  <thead>
+    <tr>
+      <th>Fecha publicación</th>
+      <th>Comuna</th>
+      <th>Sector</th>
+      <th>Cantidad,<br>Tipo<br>y Edad</th>
+      <th>Foto</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in adops %}
+    <tr>
+      <td>
+        <time datetime="{{ a.fecha.isoformat() }}">
+          {{ a.fecha.strftime('%Y-%m-%d') }}<br>{{ a.fecha.strftime('%H:%M') }}
+        </time>
+      </td>
+      <td>{{ a.comuna }}</td>
+      <td>{{ a.sector }}</td>
+      <td>{{ a.cantidad_tipo }}<br>{{ a.edad_fmt }}</td>
+      <td>
+        <img src="{{ a.img_url }}" alt="Foto de adopción">
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+    
+    {% endblock %}
