@@ -43,5 +43,32 @@
   <a class="btn" href="{{ url_for('adoptions') }}">Volver al listado de Avisos</a>
 </div>
 
+<section id="comentarios" style="margin-top:2rem;">
+  <h2>Comentarios</h2>
+
+  <ul id="lista-comentarios" class="comentarios-lista">
+  </ul>
+
+  <div id="val-box-com" hidden style="margin-top:1rem; padding:0.5rem 1rem; border-left:4px solid;">
+    <p id="val-msg-com" style="margin:0 0 0.25rem 0;"></p>
+    <ul id="val-list-com" style="margin:0 0 0 1rem;"></ul>
+  </div>
+
+  <form id="form-com" onsubmit="return false;" style="margin-top:1rem;">
+    <input type="hidden" id="aviso-id" value="{{ a.id }}" />
+    <div class="form-group" style="margin-bottom:0.5rem;">
+      <label for="com-nombre"><strong>Nombre</strong></label><br>
+      <input id="com-nombre" name="nombre" type="text" minlength="3" maxlength="80" required>
+    </div>
+    <div class="form-group" style="margin-bottom:0.5rem;">
+      <label for="com-texto"><strong>Comentario</strong></label><br>
+      <textarea id="com-texto" name="texto" rows="4" cols="50" required></textarea>
+    </div>
+    <button id="btn-agregar-com" type="button" class="btn">Agregar comentario</button>
+  </form>
+</section>
+
+<script src="{{ url_for('static', filename='js/comments.js') }}"></script>
+
 </body>
 </html>

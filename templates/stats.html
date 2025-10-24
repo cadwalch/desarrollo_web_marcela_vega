@@ -1,26 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <title>Stats</title>
+  <meta charset="utf-8" />
+  <title>Estadísticas de Adopciones</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
-<main>
-  <div class="containerstats">
+  <main class="containerstats">
     <h1>Estadísticas de Adopciones</h1>
-    <p class="lead">
-      Acá puedes encontrar estadísticas sobre las adopciones gestionadas a través de nuestra plataforma.
-    </p>
+    <p class="lead">Acá puedes encontrar estadísticas sobre las adopciones gestionadas a través de nuestra plataforma.</p>
 
-    <div class="imagenes">
-      <img id="avisos-id" src="{{ url_for('static', filename='img/avisos.png') }}" alt="avisos">
-      <img id="barras-id" src="{{ url_for('static', filename='img/barras.png') }}" alt="grafico-barras">
-      <img id="torta-id" src="{{ url_for('static', filename='img/torta.png') }}" alt="grafico-torta">
-    </div>
+    <figure class="highcharts-figure">
+      <div id="container-line"></div>
+      <p class="highcharts-description">Cantidad de avisos de adopción agregados por día.</p>
+    </figure>
+
+    <figure class="highcharts-figure">
+      <div id="container-bars"></div>
+      <p class="highcharts-description">Avisos por mes: barras de gatos y perros.</p>
+    </figure>
+
+    <figure class="highcharts-figure">
+      <div id="container-pie"></div>
+      <p class="highcharts-description">Total de avisos por tipo de mascota.</p>
+    </figure>
 
     <a class="btn" href="{{ url_for('index') }}">Volver al Inicio</a>
-  </div>
-</main>
+  </main>
+
+  <script src="https://code.highcharts.com/highcharts.js"></script>
+  <script src="{{ url_for('static', filename='js/stats.js') }}"></script>
 </body>
 </html>

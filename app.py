@@ -1,7 +1,7 @@
 import os, uuid, re, datetime
 from werkzeug.utils import secure_filename
 from flask import Flask, abort, render_template, request, redirect, url_for, flash, jsonify
-from models import SessionLocal, AvisoAdopcion, Foto, ContactarPor, Comuna, serialize_aviso, get_last_adoptions, get_regiones, get_comunas_por_region, get_adoptions_page, get_adoption_by_id
+from models import SessionLocal, AvisoAdopcion, Foto, ContactarPor, Comuna, get_comentarios_de_aviso, crear_comentario, serialize_aviso, get_last_adoptions, get_regiones, get_comunas_por_region, get_adoptions_page, get_adoption_by_id, stats_line_por_dia, stats_totales_por_tipo, stats_mensual_gatos_perros
 
 app = Flask(__name__)
 
@@ -200,6 +200,54 @@ def aviso_detalle(aviso_id):
 @app.route("/stats")
 def stats():
     return render_template("stats.html")
+
+
+
+@app.route("/get-stats-data", methods=["GET"])
+def get_stats_data():
+    return jsonify(stats_line_por_dia())
+
+@app.route("/get-stats-pie", methods=["GET"])
+def get_stats_pie():
+    return jsonify(stats_totales_por_tipo())
+
+@app.route("/get-stats-monthly", methods=["GET"])
+def get_stats_monthly():
+    return jsonify(stats_mensual_gatos_perros())
+
+#parte 2 tarea 3
+
+def _validar_comentario(nombre: str, texto: str):
+    errors = []
+    nombre = (nombre or "").strip()
+    texto  = (texto or "").strip()
+    if not (3 <= len(nombre) <= 80):
+        errors.append("Nombre debe tener entre 3 y 80 caracteres.")
+    if len(texto) < 5:
+        errors.append("El comentario debe tener al menos 5 caracteres.")
+    return errors, nombre, texto
+
+@app.route("/api/avisos/<int:aviso_id>/comments", methods=["GET"])
+def api_listar_comentarios(aviso_id):
+    data = get_comentarios_de_aviso(aviso_id)
+    return jsonify({"ok": True, "data": data})
+
+@app.route("/api/avisos/<int:aviso_id>/comments", methods=["POST"])
+def api_agregar_comentario(aviso_id):
+    if not get_adoption_by_id(aviso_id):
+        return jsonify({"ok": False, "errors": ["Aviso no existe"]}), 404
+
+    payload = request.get_json(silent=True) or {}
+    nombre = payload.get("nombre")
+    texto  = payload.get("texto")
+
+    errors, nombre, texto = _validar_comentario(nombre, texto)
+    if errors:
+        return jsonify({"ok": False, "errors": errors}), 400
+
+    c = crear_comentario(aviso_id, nombre, texto)
+    return jsonify({"ok": True, "data": c}), 201
+
 
 if __name__ == "__main__":
     app.run(debug=True)
