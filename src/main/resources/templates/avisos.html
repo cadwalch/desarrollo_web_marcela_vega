@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lista de Avisos de Adopciones</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+
+    <main>
+      <section id="adoptions">
+        <h2>Lista de Avisos de Adopciones</h2>
+
+        <div class="table-wrap">
+          <table class="adoptions">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Fecha publicación</th>
+                  <th>Sector</th>
+                  <th>Cantidad / Tipo / Edad</th>
+                  <th>Comuna</th>
+                  <th>Nota</th>
+                  <th>Evaluar</th>
+                </tr>
+              </thead>
+            <tbody>
+              <tr th:each="aviso : ${avisos}">
+                <td th:text="${aviso.id}"></td>
+                <td th:text="${aviso.fechaPublicacion}"></td>
+                <td th:text="${aviso.sector}"></td>
+
+                <td>
+                  <span th:text="${aviso.cantidadTipo}"></span><br />
+                  <span th:text="${aviso.edadFmt}"></span>
+                </td>
+                <td th:text="${aviso.comuna}"></td>
+                <td>
+                  <span
+                    th:if="${aviso.promedioNota != null}"
+                    th:text="${aviso.promedioNota}"
+                  ></span>
+                  <span th:unless="${aviso.promedioNota != null}">-</span>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn evaluar-btn"
+                    th:attr="data-aviso-id=${aviso.id}"
+                  >
+                    Evaluar
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div th:replace="~{fragments/evaluar_modal :: evaluar-modal}"></div>
+      </section>
+    </main>
+
+    <script th:src="@{/js/evaluaciones.js}"></script>
+  </body>
+</html>

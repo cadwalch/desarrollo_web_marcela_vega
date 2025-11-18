@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+    <main>
+      <section class="container">
+        <h1>¡Adopta con nosotros!</h1>
+        <p class="lead">
+          Bienvenido, en esta página puedes gestionar la adopción de mascotas de
+          una manera simple y amigable.
+        </p>
+
+        <div class="botones" style="margin: 1rem 0;">
+          <a class="btn" th:href="@{/avisos}">Ver listado de adopciones</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

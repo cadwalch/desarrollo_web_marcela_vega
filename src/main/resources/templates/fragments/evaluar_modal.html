@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <body>
+
+    <div th:fragment="evaluar-modal">
+      <div id="modal-evaluar" class="modal">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h2>Evaluar aviso</h2>
+            <span class="close">&times;</span>
+
+          </div>
+
+          <div class="modal-body">
+            <p>Selecciona una nota entre 1 y 7:</p>
+
+            <select id="select-nota">
+              <option value="">-- Seleccionar --</option>
+              <option th:each="i : ${#numbers.sequence(1,7)}"
+                      th:value="${i}"
+                      th:text="${i}"></option>
+            </select>
+
+            <input type="hidden" id="modal-aviso-id" />
+
+            <button id="btn-enviar-nota" class="btn">Enviar nota</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

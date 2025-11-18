@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Podio mejores evaluados</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <div th:replace="~{fragments/nav :: navbar}"></div>
+
+    <main>
+      <section class="podio-container">
+        <h1>Podio mejores evaluados</h1>
+
+        <div class="podio-grid">
+          <div class="podio-card"
+               th:each="aviso, idx : ${top}">
+            <div class="podio-rank"
+                 th:text="${idx.index + 1}"></div>
+
+            <div class="podio-img-wrap">
+              <img th:if="${aviso.imgUrl != null}"
+                   th:src="${aviso.imgUrl}"
+                   alt="Foto del aviso" />
+              <div th:if="${aviso.imgUrl == null}"
+                   class="podio-placeholder">
+                Sin foto
+              </div>
+            </div>
+
+            <div class="podio-info">
+              <p class="podio-nombre" th:text="${aviso.nombre}"></p>
+              <p class="podio-nota">
+                Nota promedio:
+                <span th:text="${#numbers.formatDecimal(aviso.promedio, 1, 2)}"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </body>
+</html>
